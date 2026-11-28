@@ -105,7 +105,7 @@
 
     $('imgref').textContent = p.img_ref || '';
     $('layout').innerHTML = p.img
-      ? `<div class="layout"><img src="img/${esc(p.img)}.jpg" alt="Plant layout / แนวสายส่งของ ${esc(p.code)}" loading="lazy"></div>`
+      ? `<div class="layout"><img src="img/${esc(p.img)}.jpg" alt="Plant layout / แนวสายส่งของ ${esc(p.code)}" loading="lazy"></div>${p.layout_note ? `<p class="amber" style="margin:8px 0 0;font-size:13px">⚠ ${esc(p.layout_note)}</p>` : ''}`
       : p.route ? routeSvg(p.route)
       : `<div class="empty">Plant layout ของ ${esc(p.code)}: TBC<br>วางไฟล์แบบไว้ในโฟลเดอร์ TL2027 แล้วจะขึ้นในสัปดาห์ถัดไป</div>`;
 

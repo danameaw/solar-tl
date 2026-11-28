@@ -25,8 +25,8 @@ META = {
  "SACE": dict(company="แสงอรุณ คลีน เอ็นเนอร์จี · เพชรบูรณ์", mw="65", conn="C&T", km="3.5 × 2", to="สาย PEA บึงสามพัน (ลานไก่) – วิเชียรบุรี", img="SACE", img_ref="SACE-ELE-GES-LAY-0037", gulf="Mink (GES)", pea="TBC", focal="Narissa, Jutawut"),
  "SRE": dict(company="ซันเรย์ รีนิวเอเบิล เอ็นเนอร์จี · พิจิตร", mw="45", conn="Direct", km="17.5", to="TBC", img="SRE", img_ref="SRE-ELE-NKET-DWG-0018", gulf="Mink (GES)", pea="พี่สุธาสิน (กบศ.)", focal="Narissa"),
  "SCP": dict(company="แสงดี คลีน เพาเวอร์ · พิจิตร", mw="34", conn="Direct", km="6.5", to="TBC", img="SCP", img_ref="SCP-ELE-NKET-DWG-0018", gulf="Mink (GES)", pea="พี่สุธาสิน (กบศ.)", focal="Narissa"),
- "CB1": dict(company="Cleantech · จอมบึง ราชบุรี", mw="48.6 (CB1+CB2)", conn="Direct", km="6.5", to="สฟ. จอมบึง (PEA) + ขยาย bay PEA", img="CB", img_ref="PEA TL Survey Report (EGCO, 4 Nov 2026)", focal="Jutawut, Phuridej"),
- "CB2": dict(company="Cleantech · จอมบึง ราชบุรี", mw="48.6 (CB1+CB2)", conn="Direct", km="6.5", to="สฟ. จอมบึง (PEA) + ขยาย bay PEA", img="CB", img_ref="PEA TL Survey Report (EGCO, 4 Nov 2026)", focal="Jutawut, Phuridej"),
+ "CB1": dict(company="Cleantech · จอมบึง ราชบุรี", mw="48.6 (CB1+CB2)", conn="Direct", km="6.5", to="สฟ. จอมบึง (PEA) + ขยาย bay PEA · route ร่วม CB1 + CB2 (ยังไม่สรุป)", img="CB", img_ref="Route options – PEA TL Survey Report (EGCO)", note="ยังไม่สรุป route · Preferred: EGCO CASE 3 (เส้นสีฟ้า ✓) · CB1 และ CB2 ใช้ route ร่วมกัน (combined route)", focal="Jutawut, Phuridej"),
+ "CB2": dict(company="Cleantech · จอมบึง ราชบุรี", mw="48.6 (CB1+CB2)", conn="Direct", km="6.5", to="สฟ. จอมบึง (PEA) + ขยาย bay PEA · route ร่วม CB1 + CB2 (ยังไม่สรุป)", img="CB", img_ref="Route options – PEA TL Survey Report (EGCO)", note="ยังไม่สรุป route · Preferred: EGCO CASE 3 (เส้นสีฟ้า ✓) · CB1 และ CB2 ใช้ route ร่วมกัน (combined route)", focal="Jutawut, Phuridej"),
  "SKR": dict(company="Cleanergy · ไทรเขียว รุ่งอิทธิ์", focal="Jutawut"),
  "SD1": dict(company="Cleanergy · สุพรรณบุรี", mw="35", conn="TBC", to="จุด tie-in ที่เป็นไปได้ (TBC)", img="SD1", img_ref="PEA TL Survey Report (EGCO, 4 Nov 2026)", focal="Jutawut"),
  "SP": dict(company="Cleanergy · กาญจนบุรี", mw="79.8", conn="Direct", km="~8", to="EGAT สถานีไฟฟ้าแรงสูงกาญจนบุรี 2 (add bay)", img="SP", img_ref="PEA TL Survey Report (EGCO, 4 Nov 2026)", focal="Jutawut"),
@@ -97,7 +97,7 @@ for p in d["projects"]:
     ntp = next((s for s in p["steps"] if s["n"] == p["ntp_step"]), None)
     p.update({
         "company": m.get("company") or p["title"], "mw": m.get("mw"), "conn": m.get("conn") or "TBC",
-        "km": m.get("km"), "to": m.get("to") or "TBC", "img": m.get("img"), "img_ref": m.get("img_ref"),
+        "km": m.get("km"), "to": m.get("to") or "TBC", "img": m.get("img"), "img_ref": m.get("img_ref"), "layout_note": m.get("note"),
         "gulf": m.get("gulf") or "TBC", "pea": m.get("pea") or "TBC", "focal": m.get("focal") or "TBC",
         "scod": scod, "ntp_plan": ntp["plan"] if ntp else None,
         "route": ROUTES.get(p["code"]),
