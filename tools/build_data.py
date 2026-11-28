@@ -44,8 +44,10 @@ GK_SRC = {
  "GOE9-SNK": ("KML: Sakon Nakhon (ปี 2566)", "แนวในไฟล์ ~7 km ต่างจาก tracker 24 km – อาจเป็นแนวเดิม"),
  "GOE9-SPB": ("KML: Suphanburi (ปี 2566)", None),
  "GOE9.6-SRN": ("KML: Surin Chom Phra (ปี 2566)", "แนวในไฟล์ ~10 km ต่างจาก tracker 49 km – อาจเป็นแนวเดิม"),
- "GOE9-UDN1": ("KML: Udon Thani Thungfon (ปี 2566)", "จับคู่ไฟล์กับโครงการจากระยะสายส่ง – รอยืนยัน"),
- "GOE9-UDN2": ("KML: Udon Thani Phen (ปี 2566)", "จับคู่ไฟล์กับโครงการจากระยะสายส่ง – รอยืนยัน"),
+ "GOE9-UDN1": ("KML: Udon Thani Thungfon (ปี 2566)", None),
+ "GOE9-UDN2": ("KML: Udon Thani Phen (ปี 2566)", None),
+ "GSPG-SKA3": ("KML: Songkla Nathawi (ปี 2566)", None),
+ "GOE2-NWT4": ("KML: Narathiwat Su-ngai Kolok with BESS (ปี 2566)", "แนวในไฟล์ ~17 km · ชีต not used ของ tracker ระบุ 25.2 km"),
  "GOE2-NWT1": ("KML: Narathiwat Khok Khian 1 (ปี 2566)", None),
  "GOE2-NWT2": ("KML: Narathiwat Khok Khian 2 (ปี 2566)", None),
 }
@@ -82,6 +84,16 @@ risks += [
 ]
 ALIAS = {"Solarist Nongyuang": ["SOL-NY"], "EGCO projects": ["CB1", "CB2", "SKR", "SD1", "SP"], "CB1, CB2": ["CB1", "CB2"]}
 
+import copy as _copy
+_tpl = next(p for p in d["projects"] if p["code"] == "GOE9-SPB")
+if not any(p["code"] == "GOE2-NWT4" for p in d["projects"]):
+    _n = _copy.deepcopy(_tpl)
+    _n.update(code="GOE2-NWT4", title="GOE2-NWT4", header="โครงการ GOE2-NWT4 SB Direct TL 25.2 km (ยังไม่อยู่ในชีต weekly ของ Gunkul)")
+    for _s in _n["steps"]:
+        _s.update(baseline=None, plan=None, forecast=None, actual=None, status="tbc", delay=None, slip=None, note="")
+        _s.pop("implied", None)
+    _i = d["projects"].index(next(p for p in d["projects"] if p["code"] == "GOE2-NWT1"))
+    d["projects"].insert(_i + 1, _n)
 import datetime as _dt
 TODAY = _dt.date.fromisoformat(d["as_of"])
 SRC = "ตาม PEA TL Survey Report ของ EGCO (4 พ.ย. 69)"
