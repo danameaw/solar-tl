@@ -38,6 +38,24 @@ META = {
  "SOL-TF": dict(company="Solarist ทุ่งฝาย", conn="C&T", km="2.8", to="สาย PEA ลำปาง 3 – แจ้ห่ม", img_ref="KML: 06 SOL-TF 115 kV Transmission Route Line"),
 }
 
+
+GK_SRC = {
+ "GOE9.2-KPT": ("KMZ: ตำบลเทพนคร อ.เมืองกำแพงเพชร (ผังโครงการ, ไม่มีแนวสายส่ง)", None),
+ "GOE9-SNK": ("KML: Sakon Nakhon (ปี 2566)", "แนวในไฟล์ ~7 km ต่างจาก tracker 24 km – อาจเป็นแนวเดิม"),
+ "GOE9-SPB": ("KML: Suphanburi (ปี 2566)", None),
+ "GOE9.6-SRN": ("KML: Surin Chom Phra (ปี 2566)", "แนวในไฟล์ ~10 km ต่างจาก tracker 49 km – อาจเป็นแนวเดิม"),
+ "GOE9-UDN1": ("KML: Udon Thani Thungfon (ปี 2566)", "จับคู่ไฟล์กับโครงการจากระยะสายส่ง – รอยืนยัน"),
+ "GOE9-UDN2": ("KML: Udon Thani Phen (ปี 2566)", "จับคู่ไฟล์กับโครงการจากระยะสายส่ง – รอยืนยัน"),
+ "GOE2-NWT1": ("KML: Narathiwat Khok Khian 1 (ปี 2566)", None),
+ "GOE2-NWT2": ("KML: Narathiwat Khok Khian 2 (ปี 2566)", None),
+}
+for _c, (_ref, _note) in GK_SRC.items():
+    META.setdefault(_c, {}).update(img=_c, img_ref=_ref, kmz=_c)
+    if _note:
+        META[_c]["note"] = _note
+for _c in ("SOL-BU", "SOL-NK", "SOL-NP", "SOL-MP", "SOL-TF"):
+    META.setdefault(_c, {})["kmz"] = _c
+
 def conn_from_header(h):
     h = h or ""
     if re.search(r"cut\s*(and|&)\s*turn|C&T", h, re.I):
@@ -97,7 +115,7 @@ for p in d["projects"]:
     ntp = next((s for s in p["steps"] if s["n"] == p["ntp_step"]), None)
     p.update({
         "company": m.get("company") or p["title"], "mw": m.get("mw"), "conn": m.get("conn") or "TBC",
-        "km": m.get("km"), "to": m.get("to") or "TBC", "img": m.get("img"), "img_ref": m.get("img_ref"), "layout_note": m.get("note"),
+        "km": m.get("km"), "to": m.get("to") or "TBC", "img": m.get("img"), "img_ref": m.get("img_ref"), "layout_note": m.get("note"), "kmz": m.get("kmz"),
         "gulf": m.get("gulf") or "TBC", "pea": m.get("pea") or "TBC", "focal": m.get("focal") or "TBC",
         "scod": scod, "ntp_plan": ntp["plan"] if ntp else None,
         "route": ROUTES.get(p["code"]),
