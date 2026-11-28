@@ -47,6 +47,8 @@ GK_SRC = {
  "GOE9-UDN1": ("KML: Udon Thani Thungfon (ปี 2566)", None),
  "GOE9-UDN2": ("KML: Udon Thani Phen (ปี 2566)", None),
  "GSPG-SKA3": ("KML: Songkla Nathawi (ปี 2566)", None),
+ "GSPG-SKA1": ("KML: Songkla Sadao 1 (ปี 2566)", None),
+ "GSPG-SKA2": ("KML: Songkla Sadao 2 (ปี 2566)", None),
  "GOE2-NWT4": ("KML: Narathiwat Su-ngai Kolok with BESS (ปี 2566)", "แนวในไฟล์ ~17 km · ชีต not used ของ tracker ระบุ 25.2 km"),
  "GOE2-NWT1": ("KML: Narathiwat Khok Khian 1 (ปี 2566)", None),
  "GOE2-NWT2": ("KML: Narathiwat Khok Khian 2 (ปี 2566)", None),
@@ -63,7 +65,8 @@ for _c, _conn, _to in [("GOE2-NWT1", "Direct", "สถานีไฟฟ้า�
                        ("GOE2-NWT4", "Direct", "สถานีไฟฟ้าสุไหงโก-ลก"), ("GOE9-SNK", "C&T", "จุด Cut & Turn – ชื่อสาย TBC"),
                        ("GOE9-SPB", "Direct", "สถานีไฟฟ้าดอนเจดีย์"), ("GOE9-UDN1", "C&T", "จุด Cut & Turn – ชื่อสาย TBC"),
                        ("GOE9-UDN2", "Direct", "สถานีไฟฟ้าหนองคาย 3"), ("GOE9.6-SRN", "Direct", "สถานีไฟฟ้าแรงสูงสุรินทร์ 2"),
-                       ("GSPG-SKA3", "Direct", "สถานีไฟฟ้านาทวี (PEA) – add bay")]:
+                       ("GSPG-SKA3", "Direct", "สถานีไฟฟ้านาทวี (PEA) – add bay"),
+                       ("GSPG-SKA1", "C&T", "จุด Cut & Turn – ชื่อสาย TBC"), ("GSPG-SKA2", "C&T", "จุด Cut & Turn – ชื่อสาย TBC")]:
     META.setdefault(_c, {}).update(conn=_conn, to=_to + K66)
 
 def conn_from_header(h):
