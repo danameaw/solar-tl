@@ -7,6 +7,7 @@
 <title>Solar T/L Status Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -52,6 +53,7 @@
 
   <footer id="foot"></footer>
 </div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="common.js"></script>
 <script>
 (async () => {
@@ -104,11 +106,16 @@
       <a class="btn" href="timeline.html?partner=${encodeURIComponent(p.partner)}&p=${encodeURIComponent(p.code)}">ดูแผนทั้งหมด →</a>`;
 
     $('imgref').textContent = p.img_ref || '';
-    $('layout').innerHTML = p.img
+    if (map) { map.remove(); map = null; }
+    $('layout').innerHTML = p.geo && window.L
+      ? `<div id="satmap" style="height:520px;border-radius:8px;overflow:hidden;background:#111"></div>
+         <p class="muted" style="margin:8px 0 0;font-size:12px">แผนที่ดาวเทียมจากไฟล์ KMZ/KML: <span style="color:#f5a524">━</span> แนวสายส่ง · <span style="color:#60a5fa">■</span> พื้นที่โครงการ · <span style="color:#4ade80">●</span> จุดอ้างอิงในไฟล์ · ซูม/เลื่อนแผนที่ได้</p>${p.layout_note ? `<p class="amber" style="margin:6px 0 0;font-size:13px">⚠ ${esc(p.layout_note)}</p>` : ''}${kmzBtn(p, true)}`
+      : p.img
       ? `<div class="layout"><img src="img/${esc(p.img)}.jpg" alt="Plant layout / แนวสายส่งของ ${esc(p.code)}" loading="lazy"></div>${p.layout_note ? `<p class="amber" style="margin:8px 0 0;font-size:13px">⚠ ${esc(p.layout_note)}</p>` : ''}${kmzBtn(p)}`
       : p.route ? routeSvg(p.route) + kmzBtn(p)
       : `<div class="empty">Plant layout ของ ${esc(p.code)}: TBC<br>วางไฟล์แบบไว้ในโฟลเดอร์ TL2027 แล้วจะขึ้นในสัปดาห์ถัดไป</div>`;
 
+    if (p.geo && window.L) drawMap(p);
     $('conn').innerHTML = `
       <dt>รูปแบบ</dt><dd>${esc(p.conn === 'C&T' ? 'Cut & Turn (in–out)' : p.conn === 'Terminal' ? 'ผ่าน Terminal Substation' : p.conn)}</dd>
       <dt>เชื่อมต่อที่</dt><dd>${esc(p.to)}</dd>
@@ -125,9 +132,27 @@
     $('sch').innerHTML = schematic(p);
   }
 
-  function kmzBtn(p) {
+  let map = null;
+  async function drawMap(p) {
+    const el = document.getElementById('satmap'); if (!el) return;
+    map = L.map(el, { scrollWheelZoom: false });
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics' }).addTo(map);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, opacity: 0.8 }).addTo(map);
+    const g = await (await fetch('geo/' + encodeURIComponent(p.geo) + '.json')).json();
+    if (!map) return;
+    const col = { plant: '#60a5fa', tl: '#f5a524', ss: '#60a5fa', ct: '#f5a524', pt: '#4ade80' };
+    const layer = L.geoJSON(g, {
+      style: (f) => f.properties.kind === 'plant' ? { color: '#93c5fd', weight: 1.5, fillColor: '#60a5fa', fillOpacity: 0.25 } : { color: '#f5a524', weight: 4 },
+      pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 7, color: '#fff', weight: 2, fillColor: col[f.properties.kind] || '#4ade80', fillOpacity: 1 }),
+      onEachFeature: (f, l) => { if (f.properties.name) l.bindTooltip(esc(f.properties.name), { permanent: f.geometry.type === 'Point', direction: 'right', className: 'maptip' }); }
+    }).addTo(map);
+    map.fitBounds(layer.getBounds(), { padding: [30, 30] });
+    L.control.scale({ metric: true, imperial: false }).addTo(map);
+  }
+
+  function kmzBtn(p, noLegend) {
     if (!p.kmz) return '';
-    const legend = p.img ? `<p class="muted" style="margin:8px 0 0;font-size:12px">ภาพวาดจากไฟล์ KMZ/KML: <span style="color:#f5a524">━</span> แนวสายส่ง · <span style="color:#60a5fa">■</span> พื้นที่โครงการ · <span style="color:#86efac">━</span> แผงและถนนในโครงการ · ไม่มีแผนที่ฐาน</p>` : '';
+    const legend = p.img && !noLegend ? `<p class="muted" style="margin:8px 0 0;font-size:12px">ภาพวาดจากไฟล์ KMZ/KML: <span style="color:#f5a524">━</span> แนวสายส่ง · <span style="color:#60a5fa">■</span> พื้นที่โครงการ · <span style="color:#86efac">━</span> แผงและถนนในโครงการ · ไม่มีแผนที่ฐาน</p>` : '';
     return legend + `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
       <a class="btn" href="kmz/${esc(encodeURIComponent(p.kmz))}.kmz" download>⬇ ดาวน์โหลด KMZ</a>
       <a class="btn" style="background:transparent;color:var(--text);border:1px solid var(--line)" href="https://earth.google.com/web/" target="_blank" rel="noopener">เปิด Google Earth</a>

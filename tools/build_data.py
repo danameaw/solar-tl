@@ -127,7 +127,7 @@ for p in d["projects"]:
     ntp = next((s for s in p["steps"] if s["n"] == p["ntp_step"]), None)
     p.update({
         "company": m.get("company") or p["title"], "mw": m.get("mw"), "conn": m.get("conn") or "TBC",
-        "km": m.get("km"), "to": m.get("to") or "TBC", "img": m.get("img"), "img_ref": m.get("img_ref"), "layout_note": m.get("note"), "kmz": m.get("kmz"),
+        "km": m.get("km"), "to": m.get("to") or "TBC", "img": m.get("img"), "img_ref": m.get("img_ref"), "layout_note": m.get("note"), "kmz": m.get("kmz"), "geo": p["code"] if __import__("os").path.exists(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(OUT)), "geo", p["code"] + ".json")) else None,
         "gulf": m.get("gulf") or "TBC", "pea": m.get("pea") or "TBC", "focal": m.get("focal") or "TBC",
         "scod": scod, "ntp_plan": ntp["plan"] if ntp else None,
         "route": ROUTES.get(p["code"]),
