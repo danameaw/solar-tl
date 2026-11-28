@@ -43,7 +43,7 @@ GK_SRC = {
  "GOE9.2-KPT": ("KMZ: ตำบลเทพนคร อ.เมืองกำแพงเพชร (ผังโครงการ, ไม่มีแนวสายส่ง)", None),
  "GOE9-SNK": ("KML: Sakon Nakhon (ปี 2566)", "แนวในไฟล์ ~7 km ต่างจาก tracker 24 km – อาจเป็นแนวเดิม"),
  "GOE9-SPB": ("KML: Suphanburi (ปี 2566)", None),
- "GOE9.6-SRN": ("KML: Surin Chom Phra (ปี 2566)", "แนวในไฟล์ ~10 km ต่างจาก tracker 49 km – อาจเป็นแนวเดิม"),
+ "GOE9.6-SRN": ("KML: Surin Chom Phra (ปี 2566)", "ในไฟล์มีหลายเส้น (อาจเป็นแนวทางเลือก) – ยังไม่ระบุว่าใช้แนวไหน"),
  "GOE9-UDN1": ("KML: Udon Thani Thungfon (ปี 2566)", None),
  "GOE9-UDN2": ("KML: Udon Thani Phen (ปี 2566)", None),
  "GSPG-SKA3": ("KML: Songkla Nathawi (ปี 2566)", None),
