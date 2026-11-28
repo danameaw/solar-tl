@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:ex="http://earth.google.com/kml/ext">
+<Document id="1RKLe3UVgUSEGqK3irjuyYL1RQFn0poel">
+	<ex:extension>base64;Co4BCoEBCn8KAggBEnkKdwokCiAKAwjQDxoHCNLtZRD_ASEAAAAAAADwPykAAAAAAAAAABgAEg8KCAitgO8HEP8BEKAfGAAaGgoHCP___wcQQBIICK2A7wcQ_wEYoB8gACgAIgkIARIFCP___wcqFwgBEggI____BxD_ARkAAAAAAADwPyAAEgQIARAAGgIIAA</ex:extension>
+	<name>03 SOL-NP 115 kV Transmission Route Line</name>
+	<visibility>0</visibility>
+	<StyleMap id="__managed_style_18CAEA069D430A8DCDD0">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_18CAEA069D430A8DCDD0_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_18CAEA069D430A8DCDD0_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_0AFCFECC75430A8DCDCF_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0E2D47991C430A8DCDD0_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_18CAEA069D430A8DCDD0_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff3c8e38</color>
+				<width>3</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_18CAEA069D430A8DCDD0_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff3c8e38</color>
+				<width>2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0E2D47991C430A8DCDD0_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2.66667</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0AFCFECC75430A8DCDCF_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_0AFCFECC75430A8DCDCF">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0AFCFECC75430A8DCDCF_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0AFCFECC75430A8DCDCF_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="__managed_style_0E2D47991C430A8DCDD0">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0E2D47991C430A8DCDD0_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0E2D47991C430A8DCDD0_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Placemark id="0C3B1A6505426449614F">
+		<name>สถานีไฟฟ้าแรงสูงราชบุรี 2 (EAGT) </name>
+		<LookAt>
+			<longitude>99.78898277755815</longitude>
+			<latitude>13.50504986752796</latitude>
+			<altitude>11.91943644298184</altitude>
+			<heading>0.9776610249661374</heading>
+			<tilt>4.156534881036606</tilt>
+			<gx:fovy>34.99999955692908</gx:fovy>
+			<range>462.0163785274054</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0E2D47991C430A8DCDD0</styleUrl>
+		<Point>
+			<coordinates>99.78917424064521,13.50510597800124,12.38246717326721</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0A7C3B5CA342644A9668">
+		<name>บริษัท โซล่าร์ ฟอร์ ออล จำกัด</name>
+		<LookAt>
+			<longitude>99.69778955202047</longitude>
+			<latitude>13.52838623100042</latitude>
+			<altitude>52.44072228869354</altitude>
+			<heading>0.9776638607850103</heading>
+			<tilt>4.15722531948662</tilt>
+			<gx:fovy>34.99999955692908</gx:fovy>
+			<range>1521.317267506529</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0E2D47991C430A8DCDD0</styleUrl>
+		<Point>
+			<coordinates>99.69891938643018,13.53006381371886,59.11282912873547</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="5E74B718BB000001">
+		<name>บริษัท โซลาริสท์ น้ำพุ จำกัด</name>
+		<LookAt>
+			<longitude>99.74195293959018</longitude>
+			<latitude>13.52944299409568</latitude>
+			<altitude>0</altitude>
+			<heading>0.9777142243444042</heading>
+			<tilt>4.333524865181264</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>20337.10006827005</range>
+			<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0E2D47991C430A8DCDD0</styleUrl>
+		<Point>
+			<coordinates>99.67025,13.524434,0</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="4781A0A5DF4220A920A4">
+		<name>E-F 13.1 กม.</name>
+		<LookAt>
+			<longitude>99.78863202109216</longitude>
+			<latitude>13.50546545329574</latitude>
+			<altitude>12.28545091996036</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>34.9999999508785</gx:fovy>
+			<range>759.1568643803477</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0AFCFECC75430A8DCDCF</styleUrl>
+		<LineString>
+			<coordinates>
+				99.69900105989832,13.53024459852048,0 99.69901211299891,13.53064776427974,0 99.69961253718873,13.53071883964886,0 99.70035778156493,13.53101830522814,0 99.70063706564504,13.53109537433492,0 99.70231670248472,13.5308592258789,0 99.70356121299913,13.53053291341209,0 99.70406452038961,13.52957177576063,0 99.7052902115272,13.52765564241815,0 99.70629679787879,13.52557987977813,0 99.70636772223349,13.5250891864118,0 99.70632873516672,13.51966159589029,0 99.70687059392188,13.51873777543181,0 99.70714097752678,13.51683375827485,0 99.70750531020373,13.51548873000088,0 99.70841258262148,13.51517033912287,0 99.7083939487691,13.51160286224466,0 99.71312348847825,13.51130353136975,0 99.71510959552272,13.51072238370771,0 99.72822707568636,13.5117748015076,0 99.73141458473235,13.51209506234708,0 99.73449821664272,13.51090520161982,0 99.73503820105451,13.51095830017298,0 99.75526650779979,13.51898182862976,0 99.76702121632937,13.52279704063887,0 99.76884641909942,13.51865325917939,0 99.76962279986968,13.51788575319297,0 99.77579814883391,13.51422107891122,0 99.78126102132764,13.51087297097161,0 99.78234782373475,13.50985200367771,0 99.78296453664788,13.50819699968649,0 99.7840795342467,13.50387629707974,0 99.7852600099269,13.50391617312101,0 99.78624584227478,13.50460870722303,0 99.78641507922292,13.50486239926545,0 99.7872567731191,13.50478644594028,0 99.78778623907753,13.50485513682029,0 99.78809523321632,13.50498523520065,0 99.78830959215369,13.50552840292004,0 99.78882396637155,13.50582552917886,0 99.78904095739837,13.5058788952276,0 99.7890943564886,13.50516802217441,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="338C25A5B84220A920A4">
+		<name>C-D 8.3 กม.</name>
+		<LookAt>
+			<longitude>99.7042326408793</longitude>
+			<latitude>13.52739160552634</latitude>
+			<altitude>93.6257008338499</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>34.9999999508785</gx:fovy>
+			<range>1969.816516442516</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_18CAEA069D430A8DCDD0</styleUrl>
+		<LineString>
+			<coordinates>
+				99.67106539773808,13.52484163171532,0 99.67120445685038,13.52400894835278,0 99.67116820030537,13.52346841923995,0 99.67125239449815,13.52285802404424,0 99.67152107016655,13.52169654537584,0 99.67254588080094,13.5188912538462,0 99.67378144996576,13.51588683832522,0 99.67392899332165,13.51560497939148,0 99.67393610150141,13.5153907337789,0 99.67376533981191,13.51513770748771,0 99.67339416523204,13.51445853503508,0 99.67339047766538,13.51030328233236,0 99.68660570255686,13.51010892456695,0 99.69626212142802,13.50995734251054,0 99.69874805142567,13.50985610542565,0 99.70279159984281,13.51070011022173,0 99.70700503966245,13.51163464615132,0 99.70839525674398,13.51164670252651,0 99.70844274386322,13.51501207977426,0 99.70819546866275,13.51520516790898,0 99.70775738598542,13.51532865513165,0 99.7075279137476,13.51545741540646,0 99.7073426079977,13.51576832247008,0 99.70703927236951,13.51675152976388,0 99.70690026242181,13.51821743095795,0 99.70671606638227,13.51883250069124,0 99.7062076921659,13.51968705206217,0 99.70624978597027,13.52545212301194,0 99.70593875021244,13.52615936448456,0 99.70521164890559,13.52781286355976,0 99.70438152874175,13.5290743899134,0 99.70382414526182,13.53017773226423,0 99.70355270645254,13.53051062885991,0 99.70266781323724,13.53078778691024,0 99.70207344523358,13.53085238791185,0 99.70080277537662,13.53106810839796,0 99.70030870949476,13.53097265269962,0 99.69970540091767,13.53067176539618,0 99.6990145804773,13.53057581569402,0 99.69900226034783,13.53020401265054,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+</Document>
+</kml>

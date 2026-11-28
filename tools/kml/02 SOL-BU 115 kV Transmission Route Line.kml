@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:ex="http://earth.google.com/kml/ext">
+<Document id="1jBdG1RxGmM2uFiqzgGVBDzhJrrjjmcGM">
+	<ex:extension>base64;Co4BCoEBCn8KAggBEnkKdwokCiAKAwjQDxoHCNLtZRD_ASEAAAAAAADwPykAAAAAAAAAABgAEg8KCAitgO8HEP8BEKAfGAAaGgoHCP___wcQQBIICK2A7wcQ_wEYoB8gACgAIgkIARIFCP___wcqFwgBEggI____BxD_ARkAAAAAAADwPyAAEgQIARAAGgIIAA</ex:extension>
+	<name>02 SOL-BU 115 kV Transmission Route Line</name>
+	<visibility>0</visibility>
+	<gx:CascadingStyle kml:id="__managed_style_16DBCA696C430A8EDF30_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff24e91a</color>
+				<width>2.667</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_16DBCA696C430A8EDF30_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff24e91a</color>
+				<width>1.778</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_01312875F6430A8EDF2E_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>2.4</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2006&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2.667</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_01312875F6430A8EDF2E_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2006&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>1.778</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_01312875F6430A8EDF2E">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_01312875F6430A8EDF2E_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_01312875F6430A8EDF2E_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_08DCD07715430A8EDF30_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>2.4</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=7b1fa2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2.667</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_08DCD07715430A8EDF30_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=7b1fa2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>1.778</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_16DBCA696C430A8EDF30">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_16DBCA696C430A8EDF30_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_16DBCA696C430A8EDF30_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="__managed_style_08DCD07715430A8EDF30">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_08DCD07715430A8EDF30_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_08DCD07715430A8EDF30_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Placemark id="5EFE73BD12000001">
+		<name>สถานีไฟฟ้าห้างฉัตร (PEA)</name>
+		<LookAt>
+			<longitude>99.31261884785509</longitude>
+			<latitude>18.31967191652712</latitude>
+			<altitude>294.9757883895521</altitude>
+			<heading>-3.577425868522681</heading>
+			<tilt>1.620187661183292</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>779.7860403353118</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_08DCD07715430A8EDF30</styleUrl>
+		<Point>
+			<coordinates>99.31346319337727,18.32002871500092,293.2477048192339</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="5EFE73BD12000004">
+		<name>บ.โซลาริสท์ บ้านเอื้อม</name>
+		<LookAt>
+			<longitude>99.3773629579499</longitude>
+			<latitude>18.40490482220967</latitude>
+			<altitude>312.81183057956</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>797.594780579384</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_01312875F6430A8EDF2E</styleUrl>
+		<Point>
+			<coordinates>99.37726885433267,18.40502579805572,312.6324430648796</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0BFBF51B5A42F17FBACC">
+		<name>SOL-BU Transmission Route Line</name>
+		<LookAt>
+			<longitude>99.37634264493718</longitude>
+			<latitude>18.40518678506565</latitude>
+			<altitude>308.1428981539621</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>497.9255259258935</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_16DBCA696C430A8EDF30</styleUrl>
+		<LineString>
+			<coordinates>
+				99.31355822139761,18.32038111476158,0 99.31387969856873,18.32039212025907,0 99.31393921681034,18.31953290612262,0 99.31660383610205,18.31967537781511,0 99.32020395857701,18.32006912496618,0 99.32368641758542,18.32034832077817,0 99.32807052992018,18.3207571409164,0 99.3321228597251,18.32119057087364,0 99.33542351883224,18.32147263384786,0 99.33753250777957,18.32146644767121,0 99.34075367653865,18.32123829669247,0 99.34849034946704,18.32003427635417,0 99.35395295239435,18.31921999023983,0 99.35907280837884,18.31832766979635,0 99.35931236257301,18.31846724880868,0 99.35932098101861,18.31874028408351,0 99.35815964861608,18.32068167977488,0 99.35702897430247,18.32271282707322,0 99.35542758462756,18.32475082416833,0 99.35440675813858,18.32620081623772,0 99.35348154441415,18.32743440665104,0 99.35361754152555,18.32792483282749,0 99.35434773306615,18.33112937900519,0 99.35501472544547,18.33383294369317,0 99.35564782163144,18.3366953255503,0 99.35573166170479,18.33701160257804,0 99.35585876565943,18.33720690345184,0 99.35657626062891,18.33766896369518,0 99.35714718209857,18.3379118981063,0 99.35720576961789,18.33808679013639,0 99.35716280278643,18.33878374845022,0 99.35722919079748,18.33904656396893,0 99.3573193574432,18.33920285394882,0 99.35742520559612,18.33930332616494,0 99.35729751304815,18.33967703819906,0 99.3573420018884,18.33983690620621,0 99.35769054890253,18.34008257454322,0 99.35849617525807,18.34020175484412,0 99.35861261565964,18.34027415084956,0 99.3586991788447,18.34038660551099,0 99.35885139798731,18.34091126405667,0 99.35929343648172,18.34139033069266,0 99.35984010337998,18.34197679360941,0 99.35974804354095,18.34225185292204,0 99.35942404762426,18.3425512667523,0 99.35723314220073,18.34419863918687,0 99.35473421328541,18.34578852183871,0 99.36012161486738,18.36798830464131,0 99.36010500872872,18.37169155363386,0 99.36100336871868,18.37223514326887,0 99.36135172740258,18.37273467956173,0 99.36174104060601,18.37302030797542,0 99.36387901421956,18.37493758241135,0 99.36458760605245,18.37662057559053,0 99.36522820329455,18.3770062677693,0 99.36547887696348,18.37731480652657,0 99.36562396109639,18.37782371957766,0 99.3655550846976,18.3781189764796,0 99.36522928980854,18.37842124980533,0 99.36459387479258,18.37872140593043,0 99.36440438150416,18.37918055685207,0 99.36354685185303,18.38166563164873,0 99.36353314338035,18.3825131491871,0 99.36323615506058,18.38302508227655,0 99.3629156614052,18.38339090074644,0 99.36249467494343,18.38375502338989,0 99.36183419054186,18.38409461493909,0 99.36087978213531,18.38443966118237,0 99.36117025366103,18.38512102259525,0 99.36134066891893,18.38527641151838,0 99.36156932753816,18.38557583890357,0 99.36175318609187,18.38587792638392,0 99.36225132974603,18.38613612634185,0 99.36244735865078,18.3863713454482,0 99.36292830534646,18.38688138444299,0 99.36299047966975,18.38724036979695,0 99.36294002992568,18.38755780300678,0 99.36228982958923,18.38873909353621,0 99.36110904260416,18.39082515417408,0 99.36106086112251,18.39122442500533,0 99.36092575479323,18.39285370482326,0 99.36081877960837,18.39347092943405,0 99.3606388693607,18.3942945205673,0 99.36212128144575,18.39735938061267,0 99.36275983784938,18.39886918667178,0 99.36268910381915,18.3994670630646,0 99.36276170393012,18.39980189557255,0 99.36486018541126,18.40552764542943,0 99.36503002960389,18.40603141557667,0 99.3651739324693,18.40646745191143,0 99.36524619135602,18.40667902377867,0 99.36542517023146,18.40668626965083,0 99.36620362267449,18.40619263854563,0 99.36646359943066,18.40586082854395,0 99.36681134333229,18.40568498170139,0 99.36716986204233,18.40566106147354,0 99.36731619837346,18.40584114629467,0 99.36754409151226,18.40664499167157,0 99.36782576057237,18.40686824392597,0 99.36886184689079,18.40738154511077,0 99.36903359222859,18.40767484229803,0 99.36906238680683,18.40791286334663,0 99.36933260159793,18.4104250157261,0 99.37003392598869,18.41168305439842,0 99.37206258813916,18.41336753678405,0 99.37289475343934,18.41172471625378,0 99.37297625990132,18.41130783757385,0 99.37292119502003,18.41012457211626,0 99.37309118048654,18.40938418365042,0 99.37327139310132,18.40875891316026,0 99.37349430192936,18.40747555024228,0 99.37357105287587,18.40669009274346,0 99.37386168904058,18.40590441475912,0 99.37368533436559,18.4046355164706,0 99.37363395541746,18.40403999258389,0 99.37373289060989,18.40345142553461,0 99.37381983540749,18.40335152467918,0 99.37401906755319,18.40347075752393,0 99.37424279065911,18.40380075521425,0 99.37482667792958,18.40343699545819,0 99.37517231436428,18.40408208988083,0 99.37525069192328,18.40434472903465,0 99.37527411094197,18.40449461902928,0 99.3754689522266,18.40461447279626,0 99.37578205616622,18.40481349715098,0 99.37600913489584,18.405100904901,0 99.37610114715189,18.40519231175946,0 99.37643051921543,18.40520306215037,0 99.37675615721639,18.40527251374445,0 99.37696364546657,18.40532184537366,0 99.37726764654369,18.40503754644952,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+</Document>
+</kml>

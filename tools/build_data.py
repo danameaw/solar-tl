@@ -2,9 +2,15 @@
 import json, sys, re
 
 STEPS, RISKS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+ROUTES = json.load(open(sys.argv[4])) if len(sys.argv) > 4 else {}
+GONE = [("Waew / Mink", "Mink")]  # Waew resigned (Nov 2026)
+def clean(t):
+    for a, b in GONE:
+        t = (t or "").replace(a, b)
+    return t
 d = json.load(open(STEPS))
 
-G100_ENCOM_GULF = "P / EARN (Pillar) · Waew / Mink (GES)"
+G100_ENCOM_GULF = "P / EARN (Pillar) · Mink (GES)"
 G100_ENCOM_PEA = "พี่นก (ENCOM) · พี่อุเทน (งานก่อสร้าง ENCOM) · พี่พิมนต์ (กรพ.)"
 
 META = {
@@ -15,17 +21,21 @@ META = {
  "SFA": dict(company="โซลาร์ ฟอร์ ออล · ราชบุรี", mw="58", conn="Direct", km="12.9", to="สายร่วม E-F → EGAT ราชบุรี 2 (add bay)", img="SFA", img_ref="SFA-ELE-NKET-DWG-0018", gulf=G100_ENCOM_GULF, pea=G100_ENCOM_PEA, focal="Jutawut, Narissa"),
  "RUS": dict(company="เรืองสยาม · นครสวรรค์", mw="43", conn="Terminal", km="4.7 + T/S 1.4 × 2", to="Terminal Sub → สาย PEA (TBC)", img="RUS", img_ref="RUS-ELE-NKET-DWG-0018", gulf=G100_ENCOM_GULF, pea=G100_ENCOM_PEA, focal="Narissa, Panachon"),
  "DCE": dict(company="ดับเบิลคลีน เอ็นเนอร์จี · นครสวรรค์", mw="46", conn="Terminal", km="3.5 + T/S 1.4 × 2", to="Terminal Sub → สาย PEA (TBC)", gulf=G100_ENCOM_GULF, pea=G100_ENCOM_PEA, focal="Narissa"),
- "SSY": dict(company="แสงสยาม · เพชรบูรณ์", mw="55", conn="Terminal", km="24", to="Terminal Sub → C&T สาย PEA ชนแดน – หนองไผ่", img="SSY", img_ref="SSY-CIV-NKET-DWG-0037", gulf="Waew / Mink (GES)", pea="พี่น้อย (กบศ.)", focal="Narissa, Jutawut"),
- "SACE": dict(company="แสงอรุณ คลีน เอ็นเนอร์จี · เพชรบูรณ์", mw="65", conn="C&T", km="3.5 × 2", to="สาย PEA บึงสามพัน (ลานไก่) – วิเชียรบุรี", img="SACE", img_ref="SACE-ELE-GES-LAY-0037", gulf="Waew / Mink (GES)", pea="TBC", focal="Narissa, Jutawut"),
- "SRE": dict(company="ซันเรย์ รีนิวเอเบิล เอ็นเนอร์จี · พิจิตร", mw="45", conn="Direct", km="17.5", to="TBC", img="SRE", img_ref="SRE-ELE-NKET-DWG-0018", gulf="Waew / Mink (GES)", pea="พี่สุธาสิน (กบศ.)", focal="Narissa"),
- "SCP": dict(company="แสงดี คลีน เพาเวอร์ · พิจิตร", mw="34", conn="Direct", km="6.5", to="TBC", img="SCP", img_ref="SCP-ELE-NKET-DWG-0018", gulf="Waew / Mink (GES)", pea="พี่สุธาสิน (กบศ.)", focal="Narissa"),
+ "SSY": dict(company="แสงสยาม · เพชรบูรณ์", mw="55", conn="Terminal", km="24", to="Terminal Sub → C&T สาย PEA ชนแดน – หนองไผ่", img="SSY", img_ref="SSY-CIV-NKET-DWG-0037", gulf="Mink (GES)", pea="พี่น้อย (กบศ.)", focal="Narissa, Jutawut"),
+ "SACE": dict(company="แสงอรุณ คลีน เอ็นเนอร์จี · เพชรบูรณ์", mw="65", conn="C&T", km="3.5 × 2", to="สาย PEA บึงสามพัน (ลานไก่) – วิเชียรบุรี", img="SACE", img_ref="SACE-ELE-GES-LAY-0037", gulf="Mink (GES)", pea="TBC", focal="Narissa, Jutawut"),
+ "SRE": dict(company="ซันเรย์ รีนิวเอเบิล เอ็นเนอร์จี · พิจิตร", mw="45", conn="Direct", km="17.5", to="TBC", img="SRE", img_ref="SRE-ELE-NKET-DWG-0018", gulf="Mink (GES)", pea="พี่สุธาสิน (กบศ.)", focal="Narissa"),
+ "SCP": dict(company="แสงดี คลีน เพาเวอร์ · พิจิตร", mw="34", conn="Direct", km="6.5", to="TBC", img="SCP", img_ref="SCP-ELE-NKET-DWG-0018", gulf="Mink (GES)", pea="พี่สุธาสิน (กบศ.)", focal="Narissa"),
  "CB1": dict(company="Cleantech · จอมบึง ราชบุรี", mw="48.6 (CB1+CB2)", conn="Direct", km="6.5", to="สฟ. จอมบึง (PEA) + ขยาย bay PEA", img="CB", img_ref="PEA TL Survey Report (EGCO, 4 Nov 2026)", focal="Jutawut, Phuridej"),
  "CB2": dict(company="Cleantech · จอมบึง ราชบุรี", mw="48.6 (CB1+CB2)", conn="Direct", km="6.5", to="สฟ. จอมบึง (PEA) + ขยาย bay PEA", img="CB", img_ref="PEA TL Survey Report (EGCO, 4 Nov 2026)", focal="Jutawut, Phuridej"),
  "SKR": dict(company="Cleanergy · ไทรเขียว รุ่งอิทธิ์", focal="Jutawut"),
  "SD1": dict(company="Cleanergy · สุพรรณบุรี", mw="35", conn="TBC", to="จุด tie-in ที่เป็นไปได้ (TBC)", img="SD1", img_ref="PEA TL Survey Report (EGCO, 4 Nov 2026)", focal="Jutawut"),
  "SP": dict(company="Cleanergy · กาญจนบุรี", mw="79.8", conn="Direct", km="~8", to="EGAT สถานีไฟฟ้าแรงสูงกาญจนบุรี 2 (add bay)", img="SP", img_ref="PEA TL Survey Report (EGCO, 4 Nov 2026)", focal="Jutawut"),
- "SOL-NY": dict(focal="Phuridej, Panachon"),
- "SOL-NP": dict(focal="Jutawut", to="สายร่วมกับ SFA (TBC)"),
+ "SOL-NY": dict(company="Solarist หนองยวง", focal="Phuridej, Panachon"),
+ "SOL-BU": dict(company="Solarist บ้านเอื้อม", conn="Direct", km="18.3", to="สถานีไฟฟ้าห้างฉัตร (PEA) – add bay ร่วมกับนาแก้ว", img_ref="KML: 02 SOL-BU 115 kV Transmission Route Line"),
+ "SOL-NK": dict(company="Solarist นาแก้ว", conn="Direct", km="43", to="สถานีไฟฟ้าห้างฉัตร (PEA) – add bay ร่วมกับบ้านเอื้อม", img_ref="KML: 01 SOL-NK 115 kV Transmission Route Line"),
+ "SOL-NP": dict(company="Solarist น้ำพุ", conn="Direct", km="C-D 8.3 + สายร่วม E-F 13.1", to="EGAT สถานีไฟฟ้าแรงสูงราชบุรี 2 (add bay ร่วม) – สายร่วม E-F กับ SFA", img_ref="KML: 03 SOL-NP 115 kV Transmission Route Line", focal="Jutawut"),
+ "SOL-MP": dict(company="Solarist แม่ปุ", conn="Direct", km="23.9", to="EGAT สถานีไฟฟ้าแรงสูงเถิน", img_ref="KML: 04 SOL-MP 115 kV Transmission Route Line"),
+ "SOL-TF": dict(company="Solarist ทุ่งฝาย", conn="C&T", km="2.8", to="สาย PEA ลำปาง 3 – แจ้ห่ม", img_ref="KML: 06 SOL-TF 115 kV Transmission Route Line"),
 }
 
 def conn_from_header(h):
@@ -90,8 +100,12 @@ for p in d["projects"]:
         "km": m.get("km"), "to": m.get("to") or "TBC", "img": m.get("img"), "img_ref": m.get("img_ref"),
         "gulf": m.get("gulf") or "TBC", "pea": m.get("pea") or "TBC", "focal": m.get("focal") or "TBC",
         "scod": scod, "ntp_plan": ntp["plan"] if ntp else None,
+        "route": ROUTES.get(p["code"]),
         "risks": [r["id"] for r in risks if p["code"] in ALIAS.get(r["project"], [x.strip() for x in r["project"].split(",")])],
     })
+    p["gulf"] = clean(p["gulf"])
+    for s_ in p["steps"]:
+        s_["who"] = clean(s_["who"])
     out.append(p)
 
 json.dump({"as_of": d["as_of"], "projects": out, "risks": risks}, open(OUT, "w"), ensure_ascii=False)

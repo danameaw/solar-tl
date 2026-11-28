@@ -106,6 +106,7 @@
     $('imgref').textContent = p.img_ref || '';
     $('layout').innerHTML = p.img
       ? `<div class="layout"><img src="img/${esc(p.img)}.jpg" alt="Plant layout / แนวสายส่งของ ${esc(p.code)}" loading="lazy"></div>`
+      : p.route ? routeSvg(p.route)
       : `<div class="empty">Plant layout ของ ${esc(p.code)}: TBC<br>วางไฟล์แบบไว้ในโฟลเดอร์ TL2027 แล้วจะขึ้นในสัปดาห์ถัดไป</div>`;
 
     $('conn').innerHTML = `
@@ -122,6 +123,39 @@
       : '<div class="muted" style="font-size:13px">ยังไม่มี risk ที่บันทึกไว้ (TBC)</div>';
 
     $('sch').innerHTML = schematic(p);
+  }
+
+  function routeSvg(r) {
+    const W = 900, H = 560, pad = 60;
+    let all = r.lines.filter((l) => l.kind === 'tl').flatMap((l) => l.pts).concat(r.points.filter((q) => q.kind !== 'ss').map((q) => [q.lon, q.lat]));
+    const near = r.points.filter((q) => q.kind === 'ss');
+    if (all.length) { // include substations that are close to the project route
+      const lo = Math.min(...all.map((q) => q[0])), hi = Math.max(...all.map((q) => q[0])), la = Math.min(...all.map((q) => q[1])), lb = Math.max(...all.map((q) => q[1]));
+      const span = Math.max(hi - lo, lb - la, 0.01);
+      near.forEach((q) => { if (q.lon > lo - span && q.lon < hi + span && q.lat > la - span && q.lat < lb + span) all.push([q.lon, q.lat]); });
+    } else all = r.lines.flatMap((l) => l.pts).concat(r.points.map((q) => [q.lon, q.lat]));
+    const lat0 = all.reduce((a, q) => a + q[1], 0) / all.length, kx = Math.cos(lat0 * Math.PI / 180);
+    const xs = all.map((q) => q[0] * kx), ys = all.map((q) => q[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const sc = Math.min((W - 2 * pad) / (x1 - x0 || 1e-3), (H - 2 * pad) / (y1 - y0 || 1e-3));
+    const ox = (W - (x1 - x0) * sc) / 2, oy = (H - (y1 - y0) * sc) / 2;
+    const P = (q) => [(q[0] * kx - x0) * sc + ox, H - ((q[1] - y0) * sc + oy)];
+    const km = 111.32 * kx; // km per unit of x (deg*kx)
+    let bar = 1; const want = (W * 0.22) / sc * km; for (const b of [0.5, 1, 2, 5, 10, 20]) if (b <= want) bar = b;
+    const barPx = bar / km * sc;
+    const lines = r.lines.map((l) => `<polyline points="${l.pts.map((q) => P(q).map((v) => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${l.kind === 'exist' ? '#60a5fa' : '#f5a524'}" stroke-width="${l.kind === 'exist' ? 3 : 4}" stroke-linejoin="round" ${l.kind === 'exist' ? 'stroke-dasharray="8 6"' : ''}/>`).join('');
+    const lbl = r.lines.filter((l) => l.kind === 'tl').map((l) => { const m = P(l.pts[Math.floor(l.pts.length / 2)]); return `<text x="${m[0] + 8}" y="${m[1] - 8}" class="rl">${esc(l.name)}</text>`; }).join('');
+    const col = { plant: '#4ade80', ss: '#60a5fa', ct: '#f5a524' };
+    const pts = r.points.map((q) => { let [x, y] = P([q.lon, q.lat]); let name = q.name;
+      if (x < 10 || x > W - 10 || y < 10 || y > H - 10) { const cx = Math.max(14, Math.min(W - 14, x)), cy = Math.max(14, Math.min(H - 14, y)); const dkm = Math.hypot((x - cx) / sc * km, (y - cy) / sc * 111.32); x = cx; y = cy; name = '→ ' + name + ' (อีก ~' + dkm.toFixed(0) + ' km)'; }
+      const right = x < W * 0.62; q = { ...q, name };
+      return `<g><circle cx="${x}" cy="${y}" r="${q.kind === 'ct' ? 9 : 7}" fill="${q.kind === 'ct' ? 'none' : col[q.kind]}" stroke="${col[q.kind]}" stroke-width="3"/><text x="${right ? x + 12 : x - 12}" y="${y + 4}" text-anchor="${right ? 'start' : 'end'}" class="rp">${esc(q.name)}</text></g>`; }).join('');
+    return `<figure style="margin:0"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="แนวสายส่งจากไฟล์ KML" style="width:100%;height:auto;background:#141417;border-radius:8px;overflow:hidden">
+      <style>.rp{font:600 14px 'IBM Plex Sans Thai',Inter,sans-serif;fill:#ececec;paint-order:stroke;stroke:#141417;stroke-width:4px}.rl{font:12px 'IBM Plex Sans Thai',Inter,sans-serif;fill:#fcd34d;paint-order:stroke;stroke:#141417;stroke-width:4px}</style>
+      ${lines}${lbl}${pts}
+      <g transform="translate(16,24)"><rect width="${barPx}" height="5" fill="#ececec"/><text x="${barPx + 8}" y="6" class="rl" style="fill:#a1a1aa">${bar} km</text></g>
+      <text x="${W - 16}" y="28" text-anchor="end" class="rl" style="fill:#a1a1aa">N ↑</text></svg>
+      <figcaption class="muted" style="font-size:12px;margin-top:6px"><span style="color:#f5a524">━</span> แนวสายส่งโครงการ &nbsp; <span style="color:#60a5fa">┅</span> สาย 115 kV เดิม &nbsp; <span style="color:#4ade80">●</span> โรงไฟฟ้า &nbsp; <span style="color:#60a5fa">●</span> สถานีไฟฟ้า · ไม่มีแผนที่ฐาน ตำแหน่งตามพิกัดใน KML</figcaption></figure>`;
   }
 
   function schematic(p) {

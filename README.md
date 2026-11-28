@@ -23,7 +23,8 @@ To rebuild:
 ```bash
 # put the four files in raw/ as g100.xlsx, gunkul.xlsx, ratch.xlsx, egco.xlsx
 python3 -I tools/extract.py raw tools/steps.json YYYY-MM-DD
-python3 -I tools/build_data.py tools/steps.json tools/risks.json data.json
+python3 -I tools/kml2json.py tools/kml tools/routes.json   # only when route KMLs change
+python3 -I tools/build_data.py tools/steps.json tools/risks.json data.json tools/routes.json
 git add data.json && git commit -m "Weekly T/L update YYYY-MM-DD" && git push
 ```
 
