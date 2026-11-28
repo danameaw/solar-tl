@@ -58,6 +58,14 @@ for _c, (_ref, _note) in GK_SRC.items():
 for _c in ("SOL-BU", "SOL-NK", "SOL-NP", "SOL-MP", "SOL-TF"):
     META.setdefault(_c, {})["kmz"] = _c
 
+K66 = " (ตามไฟล์ KML ปี 2566)"
+for _c, _conn, _to in [("GOE2-NWT1", "Direct", "สถานีไฟฟ้าแรงสูงนราธิวาส"), ("GOE2-NWT2", "Direct", "สถานีไฟฟ้าแรงสูงนราธิวาส"),
+                       ("GOE2-NWT4", "Direct", "สถานีไฟฟ้าสุไหงโก-ลก"), ("GOE9-SNK", "C&T", "จุด Cut & Turn – ชื่อสาย TBC"),
+                       ("GOE9-SPB", "Direct", "สถานีไฟฟ้าดอนเจดีย์"), ("GOE9-UDN1", "C&T", "จุด Cut & Turn – ชื่อสาย TBC"),
+                       ("GOE9-UDN2", "Direct", "สถานีไฟฟ้าหนองคาย 3"), ("GOE9.6-SRN", "Direct", "สถานีไฟฟ้าแรงสูงสุรินทร์ 2"),
+                       ("GSPG-SKA3", "Direct", "สถานีไฟฟ้านาทวี (PEA) – add bay")]:
+    META.setdefault(_c, {}).update(conn=_conn, to=_to + K66)
+
 def conn_from_header(h):
     h = h or ""
     if re.search(r"cut\s*(and|&)\s*turn|C&T", h, re.I):

@@ -43,7 +43,7 @@ for n, s in lines:
     if len(s) > 1 and sum(not inside(p) for p in s) > len(s) * 0.5 and length_m(s) > 400:
         feats.append({'type': 'Feature', 'properties': {'kind': 'tl', 'name': n}, 'geometry': {'type': 'LineString', 'coordinates': s}})
 for n, p in points:
-    if n.strip() and not inside(p):
+    if n.strip() and not inside(p) and not __import__('re').search(r'mins by car|^\s*[\d.]+\s*km\s*$', n, __import__('re').I):
         feats.append({'type': 'Feature', 'properties': {'kind': 'ss' if 'สถานี' in n or 'substation' in n.lower() else ('ct' if 'cut' in n.lower() else 'pt'), 'name': n}, 'geometry': {'type': 'Point', 'coordinates': p}})
 if pp and not any(f['properties']['kind'] == 'tl' for f in feats):
     pass
