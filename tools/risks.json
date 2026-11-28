@@ -1,0 +1,145 @@
+[
+{
+"id": "R01",
+"project": "SSY",
+"partner": "G100",
+"severity": "High",
+"risk": "24 km line + Terminal Sub with only ~10–11 months to build; PEA contractor not yet hired (plan 30 Dec).",
+"mitigation": "Fast-track revised TS quote and construction price; pre-clear the memo budget; push กบศ. to hire the contractor by 30 Dec; weekly call with กบศ.",
+"owner": "Narissa",
+"due": "2026-12-30",
+"status": "Open"
+},
+{
+"id": "R02",
+"project": "SSY",
+"partner": "G100",
+"severity": "Medium",
+"risk": "Extra Terminal Sub cost and scope (fill, fence, CCTV, security to SCOD) may grow.",
+"mitigation": "Hold PEA to the scope in the 20 Nov letter; require GULF approval for any off-vendor-list product.",
+"owner": "Narissa",
+"due": "2026-12-15",
+"status": "Open"
+},
+{
+"id": "R03",
+"project": "AGP",
+"partner": "G100",
+"severity": "High",
+"risk": "ENCOM construction price late (+19 days) and contract not signed; long-lead LBS not ordered. SCOD Dec 2027.",
+"mitigation": "Pillar approves memo early Dec; sign ENCOM contract; allow contractor to order LBS before contract close.",
+"owner": "Tawee",
+"due": "2026-12-15",
+"status": "Open"
+},
+{
+"id": "R04",
+"project": "PSE",
+"partner": "G100",
+"severity": "Medium",
+"risk": "ENCOM construction price after negotiation still pending.",
+"mitigation": "Chase ENCOM; bundle approval with AGP memo.",
+"owner": "Tawee",
+"due": "2026-12-15",
+"status": "Open"
+},
+{
+"id": "R05",
+"project": "BWP",
+"partner": "G100",
+"severity": "Medium",
+"risk": "PEA zone supervision fee not issued; 1 Nov construction start already slipping.",
+"mitigation": "Escalate to ENCOM management / PEA zone; set new start date.",
+"owner": "Tawee",
+"due": "2026-12-15",
+"status": "Open"
+},
+{
+"id": "R06",
+"project": "SACE",
+"partner": "G100",
+"severity": "Medium",
+"risk": "PEA design + price late vs 13 Oct plan.",
+"mitigation": "Use 26 Nov survey to close gaps; ask กรพ. for a firm date.",
+"owner": "Narissa",
+"due": "2026-12-10",
+"status": "Open"
+},
+{
+"id": "R07",
+"project": "SFA",
+"partner": "G100 + Ratch",
+"severity": "Medium",
+"risk": "Shared line E-F: cost sharing and construction split with partner SPPs not agreed; EGAT Ratchaburi 2 bay extension pending.",
+"mitigation": "Get 18 Nov MoM; sign a 3-party agreement on split; Pillar follows EGAT bay.",
+"owner": "Jutawut",
+"due": "2026-12-31",
+"status": "Open"
+},
+{
+"id": "R08",
+"project": "RUS",
+"partner": "G100",
+"severity": "High",
+"risk": "Connection form with Terminal Sub not closed; TS land not bought.",
+"mitigation": "Close memo; buy land by year-end; request price from กบศ.",
+"owner": "Narissa",
+"due": "2026-12-31",
+"status": "Open"
+},
+{
+"id": "R09",
+"project": "RUS",
+"partner": "G100",
+"severity": "Medium",
+"risk": "EGAT 500 kV line crosses site: 60 m ROW, permit 1–2 months, panels under line not advised.",
+"mitigation": "Submit engineer-signed drawings end-2026; keep layout out of ROW.",
+"owner": "Panachon",
+"due": "2026-12-31",
+"status": "Open"
+},
+{
+"id": "R10",
+"project": "DCE",
+"partner": "G100",
+"severity": "Medium",
+"risk": "Same connection / TS land issue as RUS.",
+"mitigation": "Handle together with RUS.",
+"owner": "Narissa",
+"due": "2027-01-31",
+"status": "Open"
+},
+{
+"id": "R11",
+"project": "Solarist Nongyuang",
+"partner": "Ratch",
+"severity": "Medium",
+"risk": "Substation relocation → BV rework fee THB 1.66M and delay to permit packages.",
+"mitigation": "Cut unneeded items, pay as % of original fee, one review cycle; revised Appendix 4 by 30 Nov.",
+"owner": "Phuridej",
+"due": "2026-11-30",
+"status": "Open"
+},
+{
+"id": "R12",
+"project": "EGCO projects",
+"partner": "EGCO",
+"severity": "Low",
+"risk": "Pillar tracker has errors (#REF!, wrong dates) and no status for Sai Kiew Rong-it.",
+"mitigation": "Ask Pillar for an updated file; agree one tracker template.",
+"owner": "Jutawut",
+"due": "2026-12-15",
+"status": "Open"
+},
+{
+"id": "R13",
+"project": "Gunkul / Ratch",
+"partner": "Gunkul, Ratch",
+"severity": "Medium",
+"risk": "No status file yet from Gunkul and Ratch — no visibility.",
+"mitigation": "Get access or copies into TL2027; same template for all partners.",
+"owner": "Danaya",
+"due": "2026-12-05",
+"status": "Open"
+}
+]

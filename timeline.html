@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Solar T/L – Timeline &amp; แผนรายโครงการ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">GULF Solar · Transmission Line</div>
+      <h1>Timeline &amp; แผนรายโครงการ</h1>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <span class="pill" id="asof">ข้อมูล ณ –</span>
+      <nav class="pages"><a href="index.html" id="toDash">Dashboard</a><a href="timeline.html" class="on">Timeline &amp; แผน</a></nav>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="Partner"></div>
+  <div class="card" style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
+      <h3 id="ptitle">โครงการ</h3>
+      <div class="legend muted"><span><span class="dot h-red"></span> มีขั้นล่าช้า</span><span><span class="dot h-amber"></span> เลื่อนจากแผนเดิม</span><span><span class="dot h-green"></span> ตามแผน</span><span><span class="dot h-grey"></span> TBC</span></div>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+
+  <section class="phdr" id="phdr"></section>
+
+  <section class="card" style="display:flex;flex-direction:column;gap:12px" aria-label="แผนทีละขั้น">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline">
+      <h3>แผนทีละขั้น</h3>
+      <div class="legend" id="counts"></div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th style="width:44px">ขั้น</th><th>รายละเอียด</th><th style="width:150px">ผู้รับผิดชอบ</th><th style="width:150px">ผู้ประสาน PEA</th><th style="width:60px">วัน</th><th style="width:92px">แผนเดิม</th><th style="width:92px">แผนล่าสุด</th><th style="width:92px">จริง</th><th style="width:150px">สถานะ</th><th>หมายเหตุ</th></tr></thead>
+      <tbody id="steps"></tbody>
+    </table></div>
+  </section>
+  <footer>สีแดง = ล่าช้า (เลยวันตามแผนล่าสุดแล้วยังไม่เสร็จ หรือเสร็จช้ากว่าแผน) · ตัวจาง = ไม่มีวันที่จริงใน tracker แต่ขั้นหลังจากนั้นเสร็จแล้ว จึงนับว่าเสร็จ · TBC = ยังไม่มีข้อมูลใน tracker · วันที่เป็น พ.ศ.</footer>
+</div>
+<script src="common.js"></script>
+<script>
+(async () => {
+  const { esc, fmt, badge, current, lateSteps, health, phase } = TL;
+  const data = await TL.load();
+  const all = data.projects;
+  let st = TL.state(data);
+  const $ = (id) => document.getElementById(id);
+  $('asof').textContent = 'ข้อมูล ณ ' + fmt(data.as_of);
+
+  function render() {
+    TL.setUrl(st);
+    $('toDash').href = `index.html?partner=${encodeURIComponent(st.partner)}&p=${encodeURIComponent(st.code)}`;
+    $('tabs').innerHTML = TL.PARTNERS.map((pt) => {
+      const n = all.filter((p) => p.partner === pt.key), late = n.filter((p) => lateSteps(p).length).length;
+      return `<button class="tab ${pt.key === st.partner ? 'on' : ''}" role="tab" aria-selected="${pt.key === st.partner}" data-pt="${pt.key}">${esc(pt.name)} <small>· ${n.length} โครงการ${late ? ' · ' + late + ' ล่าช้า' : ''}</small></button>`;
+    }).join('');
+    const list = all.filter((p) => p.partner === st.partner);
+    const ptName = TL.PARTNERS.find((x) => x.key === st.partner).name;
+    const tracks = [...new Set(list.map((p) => p.track))].join(' / ');
+    $('ptitle').textContent = `${ptName} · ${list.length} โครงการ · ผู้ก่อสร้าง: ${tracks}`;
+    $('pgrid').innerHTML = list.map((p) => {
+      const c = current(p), l = lateSteps(p), h = health(p);
+      return `<button class="pcard ${p.code === st.code ? 'on' : ''} ${l.length ? 'late' : ''}" data-p="${esc(p.code)}">
+        <span class="t"><span><span class="dot h-${h}"></span> ${esc(p.code)}</span>${l.length ? `<span class="badge b-late">ล่าช้า ${l.length} ขั้น</span>` : ''}</span>
+        <small>${c ? 'ตอนนี้: ขั้น ' + c.n + ' · ' + esc(c.name.slice(0, 46)) + (c.name.length > 46 ? '…' : '') : 'TBC'}</small>
+        <small>${esc(p.track)} · SCOD ${fmt(p.scod)}</small>
+      </button>`;
+    }).join('');
+
+    const p = all.find((x) => x.code === st.code);
+    $('phdr').innerHTML = `<h2>${esc(p.code)}</h2><span class="muted">${esc(p.company)}</span><span class="tag">ผู้ก่อสร้าง: ${esc(p.track)}</span>
+      <span class="muted" style="font-size:13px">ผู้ดูแล Gulf: ${esc(p.gulf)} · ผู้ติดตาม: ${esc(p.focal)}</span>
+      <span class="muted" style="margin-left:auto;font-size:13px">NTP ${fmt(p.ntp_plan)} · SCOD ${fmt(p.scod)}</span>`;
+
+    const cnt = {};
+    p.steps.forEach((s) => { cnt[s.status] = (cnt[s.status] || 0) + 1; });
+    $('counts').innerHTML = ['done', 'late', 'due', 'wip', 'todo', 'tbc', 'na'].filter((k) => cnt[k]).map((k) => `<span class="badge b-${k}">${TL.LABEL[k]} ${cnt[k]}</span>`).join('');
+
+    let rows = '', last = null;
+    p.steps.forEach((s) => {
+      const ph = s.n === p.ntp_step ? 'ntp' : phase(p, s);
+      if (ph !== last) {
+        rows += `<tr class="grp ${ph}"><td colspan="10">${ph === 'pre' ? 'PHASE 1 · PRE-NTP' : ph === 'ntp' ? 'NTP · KICK-OFF' : 'PHASE 2 · POST-NTP'}</td></tr>`;
+        last = ph;
+      }
+      const lateDone = s.status === 'done' && s.delay > 0;
+      const cls = s.status === 'late' || lateDone ? 's-late' : s.status === 'due' ? 's-due' : '';
+      const notes = [s.slip > 0 ? `<span class="amber">เลื่อน +${s.slip} วัน</span>` : '', s.forecast ? 'คาดการณ์ ' + fmt(s.forecast) : '', esc(s.note)].filter(Boolean).join(' · ');
+      rows += `<tr class="${cls} ${s.implied ? 'implied' : ''}">
+        <td class="muted">${s.n}</td><td>${esc(s.name)}</td><td>${esc(s.who || 'TBC')}</td><td class="muted">${esc(s.pea || '—')}</td>
+        <td class="muted">${esc(s.days || '—')}</td><td class="muted">${s.baseline ? fmt(s.baseline) : '—'}</td>
+        <td>${s.status === 'na' ? 'N/A' : fmt(s.plan)}</td><td>${s.actual ? fmt(s.actual) : (s.implied ? 'ไม่ระบุ' : '—')}</td>
+        <td>${badge(s)}</td><td class="note">${notes}</td></tr>`;
+    });
+    $('steps').innerHTML = rows;
+  }
+
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-pt],[data-p]');
+    if (!t) return;
+    if (t.dataset.pt) { st.partner = t.dataset.pt; st.code = all.find((p) => p.partner === st.partner).code; }
+    else st.code = t.dataset.p;
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

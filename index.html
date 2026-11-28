@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Solar T/L Status Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">GULF Solar · Transmission Line</div>
+      <h1>T/L Status Dashboard</h1>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <span class="pill" id="asof">ข้อมูล ณ –</span>
+      <nav class="pages"><a href="index.html" class="on">Dashboard</a><a href="timeline.html" id="toTimeline">Timeline &amp; แผน</a></nav>
+    </div>
+  </header>
+
+  <section class="kpis" id="kpis" aria-label="สรุป"></section>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="Partner"></div>
+  <div class="chips" id="chips" aria-label="โครงการ"></div>
+
+  <section class="phdr" id="phdr" aria-label="โครงการ"></section>
+
+  <section class="card" id="status" aria-label="Status up-to-date" style="display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center"></section>
+
+  <section class="row" aria-label="Plant layout และการเชื่อมต่อ">
+    <div class="card grow" style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3>Plant layout / แนวสายส่ง</h3><span class="muted" style="font-size:12px" id="imgref"></span></div>
+      <div id="layout"></div>
+    </div>
+    <div class="side">
+      <div class="card" style="display:flex;flex-direction:column;gap:10px"><h3>เชื่อมต่อที่ไหน</h3><dl class="kv" id="conn"></dl></div>
+      <div class="card" style="display:flex;flex-direction:column;gap:10px"><h3>Risk &amp; การแก้ไข</h3><div id="risks" style="display:flex;flex-direction:column;gap:8px"></div></div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Schematic" style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline">
+      <h3>Schematic – รูปแบบการเชื่อมต่อ (block diagram)</h3>
+      <div class="legend muted"><span><span style="display:inline-block;width:18px;height:3px;background:var(--amber);vertical-align:middle;margin-right:6px"></span>ขอบเขตผู้พัฒนา</span><span><span style="display:inline-block;width:18px;height:3px;background:#60a5fa;vertical-align:middle;margin-right:6px"></span>ระบบ PEA / EGAT</span></div>
+    </div>
+    <div class="sch" id="sch"></div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+<script src="common.js"></script>
+<script>
+(async () => {
+  const { esc, fmt, badge, current, nextAfter, lateSteps, health, progress } = TL;
+  const data = await TL.load();
+  let st = TL.state(data);
+  const $ = (id) => document.getElementById(id);
+  $('asof').textContent = 'ข้อมูล ณ ' + fmt(data.as_of);
+  $('foot').innerHTML = 'ที่มา: tracker ของแต่ละ Partner ในโฟลเดอร์ TL2027 (อัปเดตทุกวันจันทร์) · "TBC" = ยังไม่มีข้อมูลใน tracker · วันที่เป็น พ.ศ.';
+
+  const all = data.projects;
+  const lateProj = all.filter((p) => lateSteps(p).length);
+  $('kpis').innerHTML = `
+    <div class="kpi"><span class="muted">โครงการทั้งหมด</span><b>${all.length}</b></div>
+    <div class="kpi alert"><span class="muted">โครงการที่มีขั้นล่าช้า</span><b>${lateProj.length}</b></div>
+    <div class="kpi"><span class="muted">ขั้นที่ล่าช้าตอนนี้</span><b class="red">${all.reduce((a, p) => a + lateSteps(p).length, 0)}</b></div>
+    <div class="kpi"><span class="muted">Risk ที่เปิดอยู่</span><b>${data.risks.filter((r) => r.status !== 'Closed').length}</b></div>`;
+
+  function render() {
+    TL.setUrl(st);
+    $('toTimeline').href = `timeline.html?partner=${encodeURIComponent(st.partner)}&p=${encodeURIComponent(st.code)}`;
+    $('tabs').innerHTML = TL.PARTNERS.map((pt) => {
+      const n = all.filter((p) => p.partner === pt.key);
+      const late = n.filter((p) => lateSteps(p).length).length;
+      return `<button class="tab ${pt.key === st.partner ? 'on' : ''}" role="tab" aria-selected="${pt.key === st.partner}" data-pt="${pt.key}">${esc(pt.name)} <small>· ${n.length} โครงการ${late ? ' · ' + late + ' ล่าช้า' : ''}</small></button>`;
+    }).join('');
+    const list = all.filter((p) => p.partner === st.partner);
+    $('chips').innerHTML = list.map((p) => `<button class="chip ${p.code === st.code ? 'on' : ''}" data-p="${esc(p.code)}"><span class="dot h-${health(p)}"></span>${esc(p.code)}</button>`).join('');
+    const p = all.find((x) => x.code === st.code);
+
+    $('phdr').innerHTML = `<h2>${esc(p.code)}</h2><span class="muted">${esc(p.partner)} · ${esc(p.company)}${p.mw ? ' · ' + esc(p.mw) + ' MW' : ''}</span>
+      <span class="tag">ผู้ก่อสร้างฝั่งสายส่ง: ${esc(p.track)}</span>
+      <span class="muted" style="margin-left:auto;font-size:13px">NTP (Kick-off) ${fmt(p.ntp_plan)} · SCOD ${fmt(p.scod)}</span>`;
+
+    const cur = current(p), nx = nextAfter(p, cur), pr = progress(p), lates = lateSteps(p);
+    const bar = (a, b, c) => `<div class="bar"><i style="width:${b ? Math.round(a / b * 100) : 0}%;background:${c}"></i></div>`;
+    $('status').innerHTML = `
+      <div style="flex:2 1 420px;min-width:0;display:flex;flex-direction:column;gap:6px">
+        <div class="eyebrow">Status up-to-date · ${cur ? (TL.phase(p, cur) === 'pre' ? 'Pre-NTP' : 'Post-NTP') : '—'}</div>
+        ${cur ? `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-size:19px;font-weight:700">ขั้น ${cur.n} · ${esc(cur.name)}</span>${badge(cur)}</div>
+        <div style="font-size:13px">ผู้รับผิดชอบ ${esc(cur.who || 'TBC')} · แผน ${fmt(cur.plan)}${cur.forecast ? ' · คาดการณ์ ' + fmt(cur.forecast) : ''}${cur.slip > 0 ? ` · <span class="amber">เลื่อน +${cur.slip} วัน</span>` : ''}</div>${cur.note ? `<div class="muted" style="font-size:12px">หมายเหตุ: ${esc(cur.note)}</div>` : ''}
+        <div class="muted" style="font-size:13px">ขั้นถัดไป: ${nx ? `ขั้น ${nx.n} · ${esc(nx.name)} · แผน ${fmt(nx.plan)}` : 'TBC'}</div>
+        ${lates.length ? `<div class="red" style="font-size:13px">⚠ ล่าช้า ${lates.length} ขั้น: ${lates.map((s) => 'ขั้น ' + s.n + ' (+' + s.delay + ' วัน)').join(', ')}</div>` : ''}`
+        : `<div style="font-size:18px;font-weight:600">TBC – ยังไม่มีแผนใน tracker</div>`}
+      </div>
+      <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:10px;font-size:12px" class="muted">
+        <div>Pre-NTP · ${pr.preDone}/${pr.preTot} ขั้น${bar(pr.preDone, pr.preTot, 'var(--pre)')}</div>
+        <div>Post-NTP · ${pr.postDone}/${pr.postTot} ขั้น${bar(pr.postDone, pr.postTot, 'var(--post)')}</div>
+      </div>
+      <a class="btn" href="timeline.html?partner=${encodeURIComponent(p.partner)}&p=${encodeURIComponent(p.code)}">ดูแผนทั้งหมด →</a>`;
+
+    $('imgref').textContent = p.img_ref || '';
+    $('layout').innerHTML = p.img
+      ? `<div class="layout"><img src="img/${esc(p.img)}.jpg" alt="Plant layout / แนวสายส่งของ ${esc(p.code)}" loading="lazy"></div>`
+      : `<div class="empty">Plant layout ของ ${esc(p.code)}: TBC<br>วางไฟล์แบบไว้ในโฟลเดอร์ TL2027 แล้วจะขึ้นในสัปดาห์ถัดไป</div>`;
+
+    $('conn').innerHTML = `
+      <dt>รูปแบบ</dt><dd>${esc(p.conn === 'C&T' ? 'Cut & Turn (in–out)' : p.conn === 'Terminal' ? 'ผ่าน Terminal Substation' : p.conn)}</dd>
+      <dt>เชื่อมต่อที่</dt><dd>${esc(p.to)}</dd>
+      <dt>ความยาว T/L</dt><dd>${p.km ? esc(p.km) + ' km' : 'TBC'}</dd>
+      <dt>ผู้ก่อสร้าง</dt><dd>${esc(p.track)}</dd>
+      <dt>ผู้ดูแลฝั่ง Gulf</dt><dd>${esc(p.gulf)}</dd>
+      <dt>ผู้ติดตาม (GES)</dt><dd>${esc(p.focal)}</dd>
+      <dt>ผู้ประสาน PEA</dt><dd>${esc(p.pea)}</dd>`;
+
+    const rk = data.risks.filter((r) => p.risks.includes(r.id));
+    $('risks').innerHTML = rk.length ? rk.map((r) => `<div class="risk"><span class="id sev-${esc(r.severity)}">${esc(r.id)}</span>${r.status === 'Closed' ? '<span class="badge b-done">ปิดแล้ว</span> ' : ''}${esc(r.risk)}<br><span class="muted">แก้ไข: ${esc(r.mitigation)} · ${esc(r.owner)} · ภายใน ${fmt(r.due)}</span></div>`).join('')
+      : '<div class="muted" style="font-size:13px">ยังไม่มี risk ที่บันทึกไว้ (TBC)</div>';
+
+    $('sch').innerHTML = schematic(p);
+  }
+
+  function schematic(p) {
+    const km = p.km ? esc(p.km) + ' km' : 'TBC km';
+    const twin = /×|x2|x 2/.test(p.km || '') || p.conn === 'C&T';
+    const head = `<div class="blk"><b>PV plant</b><span>${p.mw ? esc(p.mw) + ' MW' : 'MW TBC'}</span></div><div class="wire"></div>
+      <div class="blk dev"><b>Plant substation</b><span>Main TR → 115 kV</span></div>`;
+    const tl = `<div class="wire tl ${twin ? '' : 'single'}"><em>115 kV T/L · ${km}${twin ? '' : ''}</em></div>`;
+    const to = esc(p.to);
+    let tail;
+    if (p.conn === 'C&T') {
+      const ends = (p.to.match(/สาย\s*(?:PEA\s*)?(.+?)\s*[–-]\s*(.+)$/) || []);
+      tail = `<div class="node">Cut &amp; Turn<span>จุดเชื่อมต่อ</span></div><div class="wire pea"></div>
+        <div class="bus"><div class="blk pea" style="width:100%"><b>${esc(ends[1] || 'สถานี PEA (TBC)')}</b></div><div class="v"></div><small>สาย 115 kV เดิม</small><div class="v"></div><div class="blk pea" style="width:100%"><b>${esc(ends[2] || 'สถานี PEA (TBC)')}</b></div></div>`;
+    } else if (p.conn === 'Terminal') {
+      tail = `<div class="blk dev"><b>Terminal Substation</b><span>ส่งมอบให้ PEA</span></div><div class="wire pea"></div><div class="blk pea"><b>${to}</b></div>`;
+    } else if (p.conn === 'Direct') {
+      tail = `<div class="blk pea"><b>${to}</b><span>เข้าสถานีโดยตรง</span></div>`;
+    } else {
+      tail = `<div class="blk pea" style="border-style:dashed"><b>จุดเชื่อมต่อ: TBC</b><span>${to}</span></div>`;
+    }
+    return `<div class="line">${head}${tl}${tail}</div>`;
+  }
+
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-pt],[data-p]');
+    if (!t) return;
+    if (t.dataset.pt) { st.partner = t.dataset.pt; st.code = all.find((p) => p.partner === st.partner).code; }
+    else st.code = t.dataset.p;
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
